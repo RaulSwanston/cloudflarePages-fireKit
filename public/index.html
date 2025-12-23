@@ -1,12 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Hello, World!</title>
+		<title>Firekit - Panel de Control</title>
+        <!-- Enlace a la hoja de estilos CSS -->
+		<link rel="stylesheet" href="/css/style.css">
+        <!-- Script de Google Identity Services -->
+        <script src="https://accounts.google.com/gsi/client" async></script>
 	</head>
 	<body>
-		<h1 id="heading">Hello, World!</h1>
-		<p>This page comes from a static asset stored at `public/index.html` as configured in `wrangler.jsonc`.</p>
+		<div class="container">
+            <h1>Panel de Control de Firekit</h1>
+            <p>Esta es la interfaz para interactuar con el worker de Firebase.</p>
+
+            <div id="auth-section">
+                <h2>Autenticación</h2>
+                <!-- g_id_onload contains Google Identity Services settings -->
+                <div
+                  id="g_id_onload"
+                  data-auto_prompt="false"
+                  data-callback="handleCredentialResponse"
+                  data-client_id="750864745423-78obok3krl4hv83dtrip40s6qsjqvlem.apps.googleusercontent.com"
+                ></div>
+                <!-- g_id_signin places the button on a page and supports customization -->
+                <div class="g_id_signin"></div>
+                <button id="logout-btn" style="display: none;">Cerrar Sesión</button>
+                <h2>Estado de la Sesión</h2>
+                <pre id="session-status">No has iniciado sesión.</pre>
+            </div>
+            
+            <h2>Orígenes Permitidos</h2>
+            <p>Estos son los dominios que el worker backend tiene permitido servir:</p>
+            <!-- Este elemento mostrará los datos obtenidos del worker -->
+            <pre id="output">Cargando...</pre>
+        </div>
+
+        <!-- Enlace al script de JavaScript -->
+        <script src="/js/main.js"></script>
 	</body>
 </html>
